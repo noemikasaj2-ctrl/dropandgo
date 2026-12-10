@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -20,4 +19,891 @@
       --line: #e2ecf5;
       --ok: #10b981;
       --shadow: 0 14px 36px rgba(0, 149, 255, 0.14);
-      --radius:
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.02;
+      padding: 8px 14px;
+      border-radius: 14px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 6px 18px rgba(0, 149, 255, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    @media (min-width: 820px) {
+      .nav-links { display: flex; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0, 149, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--blue);
+      border: 1.5px solid #cde7ff;
+    }
+
+    .btn-ghost:hover {
+      background: var(--blue-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 64px;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(0, 149, 255, 0.14), transparent 45%),
+        linear-gradient(180deg, #f4faff 0%, #ffffff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.04;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .tagline {
+      font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    /* Visual Hub Card */
+    .hub-card {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .hub-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .locker-wall {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .locker-wall-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .locker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .locker-cell {
+      background: #fff;
+      color: var(--blue-dark);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .locker-cell span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ok);
+      margin-top: 2px;
+    }
+
+    .locker-cell.busy {
+      background: rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .locker-cell.busy span {
+      color: #ffe58f;
+    }
+
+    .hub-extras {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .hub-mini {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .sec-head {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    .sec-label {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .soft-band {
+      background: #f6fbff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tag-chip {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Booking Simulator */
+    .sim-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1.5px solid #d5eaff;
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 900px) {
+      .sim-box {
+        grid-template-columns: 1.1fr 0.9fr;
+        padding: 34px;
+      }
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .option-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .opt-btn {
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+
+    .extras-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      accent-color: var(--blue);
+      width: 17px;
+      height: 17px;
+      margin-right: 10px;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .pass-card {
+      background: linear-gradient(155deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 14px;
+    }
+
+    .total-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.2rem;
+    }
+
+    .qr-mock {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-squares {
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background:
+        linear-gradient(90deg, var(--ink) 20%, transparent 20%) 0 0 / 12px 12px,
+        linear-gradient(var(--ink) 20%, transparent 20%) 0 0 / 12px 12px,
+        var(--blue-soft);
+      border: 3px solid var(--ink);
+    }
+
+    .pin-code {
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      letter-spacing: 0.08em;
+    }
+
+    /* Info & Footer */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    footer {
+      background: var(--blue-deep);
+      color: #cbd5e1;
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+
+    .foot-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .foot-brand {
+      font-family: 'Fredoka', sans-serif;
+      color: #fff;
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-mark">Drop&amp;Go</span>
+        <span class="brand-sub">Less weight, more Ravenna</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#servizi">Servizi</a>
+        <a href="#prenota">Prenota ora</a>
+        <a href="#dove-siamo">Centro Ravenna</a>
+      </nav>
+      <a href="#prenota" class="btn btn-primary">Lascia lo zaino</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Smart Locker · Centro di Ravenna</div>
+          <h1>Drop&amp;Go</h1>
+          <p class="tagline">Less weight, more Ravenna</p>
+          <p class="lead">
+            Deposito intelligente per zaini e bagagli pensato per turisti e studenti:
+            lascia il peso al sicuro, ricarica il telefono con un power bank, prendi ciò che ti serve
+            e goditi il centro senza pensieri.
+          </p>
+          <div class="hero-actions">
+            <a href="#prenota" class="btn btn-primary">Simula prenotazione</a>
+            <a href="#servizi" class="btn btn-ghost">Scopri i servizi</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><span class="dot"></span> Accesso rapido con PIN &amp; QR</div>
+            <div class="trust-item"><span class="dot"></span> Power bank &amp; kit assistenza</div>
+            <div class="trust-item"><span class="dot"></span> Tariffa dedicata studenti</div>
+          </div>
+        </div>
+
+        <div class="hub-card">
+          <div class="hub-top">
+            <span>HUB RAVENNA CENTRO</span>
+            <span class="hub-badge">ATTIVO</span>
+          </div>
+          <div class="locker-wall">
+            <div class="locker-wall-title">
+              <span>Armadietti Smart</span>
+              <span>8/12 liberi</span>
+            </div>
+            <div class="locker-grid">
+              <div class="locker-cell">01<span>Libero</span></div>
+              <div class="locker-cell">02<span>Libero</span></div>
+              <div class="locker-cell busy">03<span>In uso</span></div>
+              <div class="locker-cell">04<span>Libero</span></div>
+              <div class="locker-cell">11<span>Libero</span></div>
+              <div class="locker-cell busy">12<span>In uso</span></div>
+              <div class="locker-cell">13<span>Libero</span></div>
+              <div class="locker-cell busy">14<span>In uso</span></div>
+            </div>
+          </div>
+          <div class="hub-extras">
+            <div class="hub-mini">Power Bank<br><small style="opacity:0.85">Ricarica ovunque</small></div>
+            <div class="hub-mini">Kit Assistenza<br><small style="opacity:0.85">Cerotti, cavi &amp; anti-pioggia</small></div>
+            <div class="hub-mini">Fresh Pockets<br><small style="opacity:0.85">Snack &amp; drink</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="come-funziona">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-label">3 passaggi semplici</div>
+          <h2>Come funziona Drop&amp;Go</h2>
+          <p class="sec-desc">Zero code, zero stress: entri, depositi in pochi secondi e riprendi la tua giornata.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Scegli locker e durata</h3>
+            <p>Seleziona la dimensione adatta al tuo zaino o bagaglio e il tempo di sosta in centro a Ravenna.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Deposita e prendi gli extra</h3>
+            <p>Apri lo sportello con il tuo codice, aggiungi un power bank o il kit di assistenza e rinfrescati con Fresh Pockets.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Visita la città leggero</h3>
+            <p>Passeggia tra mosaici, corsi e aule universitarie senza peso, poi ritira tutto quando vuoi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servizi" class="soft-band">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-label">Molto più di un deposito</div>
+          <h2>Cosa trovi da Drop&amp;Go</h2>
+          <p class="sec-desc">Pensato per chi studia, viaggia o passa mezza giornata in centro senza voler portare tutto addosso.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Smart Locker Zaini &amp; Bagagli</h3>
+            <p>Spazi dedicati per zaini universitari, borse e trolley durante visite, lezioni, esami o attese.</p>
+            <span class="tag-chip">Sicurezza &amp; praticità</span>
+          </div>
+          <div class="card">
+            <h3>Power Bank &amp; Kit Assistenza</h3>
+            <p>Batteria portatile sempre carica per non restare mai a piedi con il telefono, più un kit utile per imprevisti quotidiani.</p>
+            <span class="tag-chip">Sempre pronti all'uso</span>
+          </div>
+          <div class="card">
+            <h3>Fresh Pockets &amp; Pausa Rapida</h3>
+            <p>Distributori automatici di snack e bevande fresche e un punto d'appoggio comodo prima di ripartire.</p>
+            <span class="tag-chip">Turisti &amp; studenti</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prenota">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-label">Prova interattiva</div>
+          <h2>Calcola la tua sosta</h2>
+          <p class="sec-desc">Fai una simulazione in diretta per vedere come funziona la prenotazione e il pass d'accesso.</p>
+        </div>
+
+        <div class="sim-box">
+          <div>
+            <div class="field">
+              <label>Dimensione deposito</label>
+              <div class="option-group" id="sizeGroup">
+                <button type="button" class="opt-btn active" data-price="3" data-label="Zaino / Piccolo">Zaino (€3)</button>
+                <button type="button" class="opt-btn" data-price="5" data-label="Bagaglio Medio">Medio (€5)</button>
+                <button type="button" class="opt-btn" data-price="8" data-label="Trolley Grande">Grande (€8)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Durata stimata</label>
+              <div class="option-group" id="timeGroup">
+                <button type="button" class="opt-btn active" data-mult="1" data-label="Fino a 3 ore">3 ore</button>
+                <button type="button" class="opt-btn" data-mult="1.6" data-label="Mezza giornata">Mezza g.</button>
+                <button type="button" class="opt-btn" data-mult="2.2" data-label="Giornata intera">Giornata</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Extra disponibili</label>
+              <div class="extras-list">
+                <label class="check-row">
+                  <span class="check-left"><input type="checkbox" class="extra-cb" data-cost="2" /> Power Bank ricarica rapida</span>
+                  <span class="price-tag">+€2</span>
+                </label>
+                <label class="check-row">
+                  <span class="check-left"><input type="checkbox" class="extra-cb" data-cost="2.5" /> Kit di assistenza</span>
+                  <span class="price-tag">+€2,50</span>
+                </label>
+                <label class="check-row">
+                  <span class="check-left"><input type="checkbox" id="studentCb" /> Sconto Studenti (-20%)</span>
+                  <span class="price-tag">-20%</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pass-card">
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;opacity:0.85;margin-bottom:4px;">RIEPILOGO DROP&amp;GO</div>
+              <div id="summaryText" style="font-size:1.05rem;font-weight:700;margin-bottom:14px;">
+                Zaino / Piccolo · Fino a 3 ore
+              </div>
+              <div class="total-row">
+                <span>Totale stimato</span>
+                <span class="total-val" id="totalPrice">€3,00</span>
+              </div>
+            </div>
+
+            <div class="qr-mock">
+              <div class="qr-squares" aria-hidden="true"></div>
+              <div>
+                <div style="font-size:0.74rem;font-weight:700;color:var(--muted);">PASS LOCKER ATTIVO</div>
+                <div class="pin-code" id="pinCode">PIN · 4829</div>
+                <div style="font-size:0.78rem;color:var(--muted);">Mostra il codice all'apertura</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-ghost" id="genBtn" style="width:100%;">
+              Genera nuovo codice pass
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dove-siamo" class="soft-band">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-label">Presenza locale</div>
+          <h2>Drop&amp;Go a Ravenna</h2>
+          <p class="sec-desc">Una soluzione pratica per vivere il centro storico e l'ambiente universitario senza ingombri.</p>
+        </div>
+        <div class="info-grid">
+          <div class="card">
+            <h3>Dove ci immaginiamo</h3>
+            <p style="margin-bottom:12px;">
+              In una zona centrale e pedonale di Ravenna, facilmente raggiungibile da chi arriva in stazione,
+              visita i monumenti o si sposta per studio.
+            </p>
+            <p style="font-size:0.88rem;color:var(--blue-dark);font-weight:700;">
+              Orario indicativo: Lun–Dom 08:00 – 21:00
+            </p>
+          </div>
+          <div class="card">
+            <h3>Perché nasce Drop&amp;Go</h3>
+            <p>
+              Unisce comodità, sicurezza e servizi utili in un unico punto: meno peso sulle spalle,
+              più tempo per godersi la città.
+            </p>
+            <span class="tag-chip">Less weight, more Ravenna</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-flex">
+      <div>
+        <div class="foot-brand">Drop&amp;Go</div>
+        <div>Less weight, more Ravenna · Smart Locker &amp; Servizi</div>
+      </div>
+      <div>Progetto di simulazione d'impresa — Diritto &amp; Marketing</div>
+    </div>
+  </footer>
+
+  <script>
+    let basePrice = 3;
+    let sizeLabel = "Zaino / Piccolo";
+    let mult = 1;
+    let timeLabel = "Fino a 3 ore";
+
+    const sizeBtns = document.querySelectorAll("#sizeGroup .opt-btn");
+    const timeBtns = document.querySelectorAll("#timeGroup .opt-btn");
+    const extraCbs = document.querySelectorAll(".extra-cb");
+    const studentCb = document.getElementById("studentCb");
+    const totalEl = document.getElementById("totalPrice");
+    const summaryEl = document.getElementById("summaryText");
+    const pinEl = document.getElementById("pinCode");
+    const genBtn = document.getElementById("genBtn");
+
+    function updateCalc() {
+      let extras = 0;
+      extraCbs.forEach((cb) => {
+        if (cb.checked) extras += parseFloat(cb.dataset.cost);
+      });
+
+      let total = basePrice * mult + extras;
+      if (studentCb.checked) total = total * 0.8;
+
+      totalEl.textContent = "€" + total.toFixed(2).replace(".", ",");
+      summaryEl.textContent = `${sizeLabel} · ${timeLabel}${studentCb.checked ? " · Studente" : ""}`;
+    }
+
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sizeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        basePrice = parseFloat(btn.dataset.price);
+        sizeLabel = btn.dataset.label;
+        updateCalc();
+      });
+    });
+
+    timeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        timeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        mult = parseFloat(btn.dataset.mult);
+        timeLabel = btn.dataset.label;
+        updateCalc();
+      });
+    });
+
+    extraCbs.forEach((cb) => cb.addEventListener("change", updateCalc));
+    studentCb.addEventListener("change", updateCalc);
+
+    genBtn.addEventListener("click", () => {
+      const code = Math.floor(1000 + Math.random() * 9000);
+      pinEl.textContent = `PIN · ${code}`;
+    });
+
+    updateCalc();
+  </script>
+</body>
+</html>
